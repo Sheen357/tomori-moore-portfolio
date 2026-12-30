@@ -87,6 +87,36 @@
   </div>
 </section>
 
+<section id="future-projects" class="container section" aria-labelledby="future-heading">
+  {% from "_icons.html" import icon %}
+  <header class="section-head">
+    <div>
+      <p class="eyebrow"><span></span> HOMELAB ROADMAP</p>
+      <h2 id="future-heading">Future <span>projects.</span></h2>
+    </div>
+  </header>
+  <div class="project-grid">
+    <article class="lab-panel project-content">
+      <div class="skill-top">
+        <span class="skill-icon">{{ icon('server') }}</span>
+        <span class="demo-label">Planned</span>
+      </div>
+      <h3>Proxmox VE installation</h3>
+      <p>I’ll install Proxmox VE on a lab server to run Windows and Linux virtual machines. Then I’ll test recovery by restoring a VM from backup.</p>
+      <div class="tags"><span>Virtualization</span><span>Windows</span><span>Linux</span><span>VM backups</span></div>
+    </article>
+    <article class="lab-panel project-content">
+      <div class="skill-top">
+        <span class="skill-icon">{{ icon('network') }}</span>
+        <span class="demo-label">Planned</span>
+      </div>
+      <h3>Pi-hole DNS filtering</h3>
+      <p>I’ll install Pi-hole to block ad and tracking domains across my home network. I’ll check the DNS query log to verify filtering on multiple devices.</p>
+      <div class="tags"><span>DNS</span><span>Blocklists</span><span>Query logs</span></div>
+    </article>
+  </div>
+</section>
+
 <section id="toolkit" class="container section reveal">
   <header class="section-head"><div><p class="eyebrow"><span></span> THE TOOLBOX</p><h2>Technical <span>expertise.</span></h2></div><p>Professional systems administration experience, backed by hands-on DevOps learning.</p></header>
   <div class="skill-grid">

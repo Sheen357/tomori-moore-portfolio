@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — Sheen{% endblock %}
+{% block content %}
+{% from "_galleries.html" import album, viewer %}
+<div class="shell detail">
+  <a class="back" href="{{ url_for('home') }}#projects">All projects</a>
+  <header class="detail-hero{% if project.preview %} mori-hero{% endif %}">
+    {%- if project.preview %}
+    <img class="mori-mascot" src="{{ url_for('static', filename='mori-mox.webp') }}" width="600" height="900" alt="MO-X, the blue and white robot mascot for Mori Gaming Today">
+    {%- endif %}
+    <p class="kicker">{{ project.category }} / {{ project.state }}</p>
+    <h1>{{ project.title }}<span>.</span></h1>
+    <p>{{ project.summary }}</p>
+    {%- if project.preview %}
+    {% include "_project_preview.html" %}
+    {%- else %}
+    <div class="tags">{% for t in project.tools %}<span>{{ t }}</span>{% endfor %}</div>
+    {%- endif %}
+  </header>
+{{ album(slug, project, true) }}
+  <div class="detail-body">
+    <article>
+      <h2>Problem &amp; purpose</h2>
+      <p>{{ project.problem }}</p>
+      <h2>Implementation</h2>
+      <ul>{% for step in project.implementation %}<li>{{ step }}</li>{% endfor %}</ul>
+      <h2>Outcome</h2>
+      <p>{{ project.outcome }}</p>
+      <h2>Next steps</h2>
+      <p>{{ project.next }}</p>
+    </article>
+    <aside>
+      <h3>Technology</h3>
+      <ul>{% for t in project.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+      <p class="detail-state">{{ project.state }}</p>
+    </aside>
+  </div>
+</div>
+{{ viewer() }}
+{% endblock %}

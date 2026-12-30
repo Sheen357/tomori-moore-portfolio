@@ -1,0 +1,99 @@
+{% from "_icons.html" import icon %}
+<section class="container section homelab" id="homelab" aria-labelledby="lab-heading">
+  <header class="section-head">
+    <div><p class="eyebrow"><span></span> LAB EXPLORER</p><h2 id="lab-heading">Inside my <span>homelab.</span></h2></div>
+    <nav aria-label="Homelab shortcuts" class="lab-shortcuts">
+      <a href="#status">{{ icon('pulse') }}System status</a>
+      <a href="#terminal">{{ icon('terminal') }}Terminal</a>
+    </nav>
+  </header>
+  <div class="lab-map lab-panel">
+    <div class="map-main">
+      <div class="map-head"><h3>Homelab map</h3><p>Choose a system to explore its role.</p></div>
+      <div class="lan" role="group" aria-label="Lab systems by function">
+        <div class="lan-hub">{{ icon('network') }}Lab network</div>
+        <div class="lan-branches">
+{% for branch in lab %}
+          <div class="lan-branch{% if loop.first %} on-path{% endif %}">
+{% for key,name,role,symbol,project,description,tools in branch %}
+            <button type="button" class="machine" aria-pressed="{{ 'true' if key == 'rocky' else 'false' }}" aria-controls="node-{{ key }}" data-node="{{ key }}">
+              {{ icon(symbol) }}<span>{{ name }}</span>
+            </button>
+{% endfor %}
+          </div>
+{% endfor %}
+        </div>
+      </div>
+    </div>
+    <aside class="node-details" aria-label="Selected system" aria-live="polite" aria-atomic="true">
+{% for branch in lab %}{% for key,name,role,symbol,project,description,tools in branch %}
+      <div id="node-{{ key }}" class="node-info" {% if key != 'rocky' %}hidden{% endif %}>
+        <div class="node-identity">
+          <span class="node-icon">{{ icon(symbol) }}</span>
+          <div><span class="lab-meta">{{ role }}</span><h3>{{ name }}</h3></div>
+        </div>
+        <p>{{ description }}</p>
+        <div class="lab-tools">{% for tool in tools %}<span>{{ tool }}</span>{% endfor %}</div>
+        <a class="node-link" href="{{ url_for('project_page',slug=project) }}">View {{ projects[project].title }}</a>
+      </div>
+{% endfor %}{% endfor %}
+    </aside>
+  </div>
+  <div class="lab-pair">
+    <section class="lab-panel status-panel" id="status" aria-labelledby="status-heading">
+      <header class="lab-panel-header">
+        <h3 id="status-heading">{{ icon('pulse') }}System status</h3>
+        <span class="demo-label">Demo data</span>
+      </header>
+      <div class="status-body">
+        <div class="metric-top">
+          <div><span class="metric-name" id="metric-name">Prometheus response time</span>
+            <div class="metric-number" aria-live="polite" aria-atomic="true"><span class="sr-only" id="metric-service">Prometheus</span><strong id="metric-value">32</strong> ms</div>
+          </div>
+          <div class="range" role="group" aria-label="Sample time range">
+            <button type="button" aria-pressed="true" data-hours="1" aria-label="1 hour">1h</button>
+            <button type="button" aria-pressed="false" data-hours="24" aria-label="24 hours">24h</button>
+          </div>
+        </div>
+        <figure class="trend">
+          <svg viewBox="0 0 480 92" preserveAspectRatio="none" role="img" aria-labelledby="trend-title">
+            <title id="trend-title">Prometheus sample response times</title>
+            <defs><linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#409fff" stop-opacity=".5"/><stop offset="1" stop-color="#409fff" stop-opacity=".015"/></linearGradient></defs>
+            <path d="M3 10H476M3 47H476M3 84H476" fill="none" stroke="#385688" stroke-dasharray="4 5" />
+            <path id="trend-fill" fill="url(#area-fill)"/>
+            <path id="trend-line" stroke="#80c8ff" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+            <circle id="trend-dot" cx="475" cy="47" r="4" fill="#cbeaff" stroke="#368dff" stroke-width="2"/>
+          </svg>
+          <figcaption><span id="trend-period">Past hour</span><span id="trend-stats"></span></figcaption>
+        </figure>
+        <p class="service-title">Select a service to chart its sample response times.</p>
+        <div class="service-grid" role="group" aria-label="Service to chart">
+{% for service in ['Prometheus','Grafana','cAdvisor','Uptime Kuma'] %}
+          <button type="button" class="service" data-service="{{ service }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+            <span>{{ service }}</span><span class="service-state">{{ icon('check') }}Up</span>
+          </button>
+{% endfor %}
+        </div>
+      </div>
+    </section>
+    <section class="lab-panel portfolio-terminal" id="terminal" aria-labelledby="terminal-title">
+      <header class="lab-panel-header">
+        <h3 id="terminal-title">{{ icon('terminal') }}Portfolio terminal</h3>
+        <button type="button" class="clear-log" data-cmd="clear">Clear</button>
+      </header>
+      <div class="terminal-body">
+        <p id="shell-hint">Try a command below or type <code>help</code>. Runs in your browser.</p>
+        <div id="shell-log" role="log" aria-label="Command history and results" aria-relevant="additions" tabindex="0"></div>
+        <form class="command-line" autocomplete="off">
+          <label for="shell-entry"><span aria-hidden="true">tomori<span>@sheen</span> ~$</span><span class="sr-only">Portfolio command</span></label>
+          <input id="shell-entry" type="text" maxlength="80" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" enterkeyhint="go" aria-describedby="shell-hint" placeholder="help" disabled>
+          <button type="submit" disabled>Run</button>
+        </form>
+      </div>
+      <div class="short-commands" role="group" aria-label="Quick commands">
+{% for cmd in ['whoami','skills','projects','homelab','status','gallery'] %}<button type="button" data-cmd="{{ cmd }}">{{ cmd }}</button>{% endfor %}
+      </div>
+    </section>
+  </div>
+  <noscript>Enable JavaScript to switch systems, explore the sample data and use the terminal.</noscript>
+</section>

@@ -1,0 +1,50 @@
+{% from "_icons.html" import icon %}
+{% macro album(slug,project,grid=false) %}
+{% set frames = gallery_for(slug) %}
+{% if grid %}
+<section class="project-album" aria-label="{{ project.title }} gallery">
+  <h2>{{ icon('gallery') }}Project gallery</h2>
+{% else %}
+<button type="button" class="gallery-opener" data-gallery="{{ slug }}" aria-label="View gallery for {{ project.title }}" aria-haspopup="dialog">
+  {{ icon('gallery') }}View gallery <span>{{ frames|length }} images</span>
+</button>
+<template data-frames="{{ slug }}">
+{% endif %}
+  <div class="album-grid" data-album="{{ slug }}" data-project="{{ project.title }}">
+{% for frame in frames %}
+    <button type="button" class="album-tile" data-frame="{{ loop.index0 }}" data-caption="{{ frame.caption }}" data-title="{{ frame.title }}" data-kind="{{ frame.label }}" aria-label="Expand {{ frame.title }} · {{ frame.label }}" aria-haspopup="dialog">
+      <span class="gallery-art art-{{ loop.index }}">
+      {%- if frame.image %}
+        <img loading="lazy" src="{{ url_for('static',filename=frame.image) }}" alt="{{ frame.title }}">
+      {%- else %}
+        <span class="art-nodes" aria-hidden="true">
+{% for symbol,name in frame.diagram %}
+          <span class="art-node-item">{{ icon(symbol) }}<span>{{ name }}</span></span>
+{% endfor %}
+        </span>
+      {%- endif %}
+      </span>
+      <span class="album-tile-meta"><b>{{ frame.title }}</b><small>{{ frame.label }}</small></span>
+    </button>
+{% endfor %}
+  </div>
+{% if grid %}</section>{% else %}</template>{% endif %}
+{% endmacro %}
+{% macro viewer() %}
+<dialog class="gallery-viewer" id="gallery-viewer" aria-labelledby="viewer-project" closedby="any">
+  <header class="viewer-header">
+    <h1 id="viewer-project">Project gallery</h1>
+    <form method="dialog"><button type="submit" aria-label="Close gallery" autofocus>{{ icon('close') }}</button></form>
+  </header>
+  <div class="viewer-stage"></div>
+  <div class="viewer-description" aria-live="polite" aria-atomic="true">
+    <div><span id="viewer-position"></span><span id="viewer-kind"></span></div>
+    <h2 id="viewer-title"></h2><p id="viewer-caption"></p>
+  </div>
+  <div class="viewer-controls">
+    <button type="button" data-move="-1">Previous</button>
+    <div id="viewer-index" role="group" aria-label="Go to image"></div>
+    <button type="button" data-move="1">Next</button>
+  </div>
+</dialog>
+{% endmacro %}

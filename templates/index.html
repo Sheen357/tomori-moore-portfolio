@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_galleries.html" import album, viewer %}
+<section id="about" class="container intro">
+  <div class="intro-line"><span>Personal portfolio / Tomori Moore</span><a href="#projects">Discover my work</a></div>
+  <div class="bento">
+    <article class="bento-card identity">
+      <div class="identity-top">
+        <span class="profile-photo">
+          <img src="{{ url_for('static',filename='tomori-moore.webp') }}" width="800" height="800" alt="Portrait of Tomori Moore">
+        </span>
+        <div><b>Tomori Moore</b><small>U.S. veteran · Enterprise&nbsp;IT</small></div>
+      </div>
+      <div class="introduction">
+        <p class="tagline">Reliable systems. Automated builds.</p>
+        <h1 class="role-title" aria-label="DevOps Engineer">
+          <span class="typed-line" aria-hidden="true">DevOps</span>
+          <em class="typed-line" aria-hidden="true">Engineer</em>
+        </h1>
+        <p class="intro-bio">Hi, I’m <strong>Tomori Moore</strong>. I manage Windows and Linux servers. In my homelab, I build GitLab pipelines, run Docker containers on Rocky Linux, and monitor them with Grafana.</p>
+      </div>
+      <div class="hero-actions"><a class="primary" href="#projects">View projects</a><a class="secondary" href="#experience">Experience</a></div>
+    </article>
+    <article class="bento-card lab-photo">
+      <img src="{{ url_for('static',filename='hero.png') }}" width="1672" height="941" alt="" fetchpriority="high">
+      <div class="photo-text"><span>Infrastructure &amp; observability</span><h2>My homelab.</h2><p>Build. Monitor. Improve.</p><a class="photo-arrow" href="#homelab" aria-label="Explore my homelab map">›</a></div>
+    </article>
+    <article class="bento-card focus-card">
+      <div class="tile-heading"><span class="tile-icon">›</span><h2>Current focus</h2></div>
+      <h3>From systems<br>to cloud.</h3><p>Expanding into cloud-native infrastructure and automated delivery.</p>
+      <div class="mini-tags"><span>Python</span><span>Kubernetes</span><span>CI/CD</span><span>IaC · learning</span></div>
+    </article>
+    <article class="bento-card toolkit-card">
+      <div class="tile-heading"><span class="tile-icon">⌘</span><h2>My toolbox</h2><a href="#toolkit" aria-label="View technical skills">›</a></div>
+      <div class="tools-bento">
+        {% for name,icon,color in [('Linux','eac9','#f5c451'),('Docker','e9c3','#73c7ff'),('Kubernetes','eabd','#8a9eff'),('GitLab','ea2b','#ff9c68'),('Python','eb9c','#f7d875'),('PowerShell','eb7d','#8dceff'),('Windows','eca8','#94b9f8'),('Grafana','ea42','#f6a56b')] %}
+        <div><span aria-hidden="true" style="--tool-color:{{color}}">&#x{{ icon }};</span><small>{{ name }}</small></div>
+        {% endfor %}
+      </div>
+    </article>
+    <article class="bento-card explorer">
+      <div class="tile-heading"><span class="tile-icon">⌁</span><h2>Explore my lab</h2></div>
+      <div class="layer-buttons" role="group" aria-label="Explore architecture layers"><button data-layer="monitor" aria-pressed="true">Monitor</button><button data-layer="infra" aria-pressed="false">Build</button><button data-layer="deploy" aria-pressed="false">Deploy</button></div>
+      <div class="terminal-results" aria-live="polite"><span id="layer-title">Rocky Linux / Docker</span><span id="layer-line">Prometheus · Grafana · Uptime Kuma</span><span id="layer-note">A foundation for service visibility.</span></div>
+      <div class="status-bottom"><a href="#homelab">Open lab map</a><a class="case-link" href="{{ url_for('project_page',slug='operations-stack') }}">Case study ›</a></div>
+    </article>
+  </div>
+</section>
+
+{% include "_lab.html" %}
+
+<section id="projects" class="container section">
+  <header class="section-head"><div><p class="eyebrow"><span></span> PROJECT PORTFOLIO</p><h2>Selected <span>projects.</span></h2></div><p>From an enterprise home lab to repeatable application delivery. Explore the architecture, implementation and lessons behind each build.</p></header>
+  <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All projects</button>{% for c in ["Infrastructure","Observability","DevOps","Development"] %}<button type="button" data-filter="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}<span id="project-count" aria-live="polite">{{ projects|length }} projects</span></div>
+  <div class="project-grid">
+  {% for slug,p in projects.items() %}
+    <article class="project-card {{ p.kind }} reveal" data-category="{{ p.category }}">
+      {%- if p.preview %}
+      <a class="project-visual preview-cover" href="{{ url_for('static', filename=p.preview) }}" target="_blank" rel="noopener noreferrer" aria-label="Preview site for {{ p.title }} (opens in a new tab)">
+        <img src="{{ url_for('static', filename='mori-banner.webp') }}" width="1080" height="608" alt="" loading="lazy">
+        <span class="preview-action">Preview site <span aria-hidden="true">↗</span></span>
+      </a>
+      {%- else %}
+      <a class="project-visual" href="{{ url_for('project_page',slug=slug) }}" aria-label="Explore {{ p.title }}">
+        <div class="visual-top"><span><i></i> {{ p.category }}</span><span></span></div>
+        {% if p.kind == 'ops' %}
+        <div class="project-art ops-art"><div class="ops-left"><div class="art-heading">OBSERVABILITY<span> / STACK</span></div><div class="art-node"><i>◉</i><div>Rocky Linux<small>HOST</small></div></div><div class="art-node"><i>▦</i><div>Docker Compose<small>CONTAINERS</small></div></div></div><div class="ops-right"><div class="mock-panel"><div>HOST & CONTAINER METRICS <span>›</span></div><div class="chart-grid"><div class="bars">{% for h in [35,47,31,52,66,48,74,57,83,64,88,72,56,78,65,90] %}<i style="--h:{{ h }}%"></i>{% endfor %}</div></div></div><div class="metric-boxes"><span>Prometheus<small>Collect</small></span><span>Grafana<small>Visualize</small></span><span>Uptime Kuma<small>Check</small></span></div></div></div>
+        {% elif p.kind == 'infra' %}
+        <div class="project-art infra-art"><div class="diagram-title">ENTERPRISE LAB <span> / IDENTITY</span></div><div class="diagram-node central"><span>▣</span> <b>Windows Server 2022</b><small>Active Directory · DNS</small></div><div class="diagram-branch"></div><div class="diagram-row"><div class="diagram-node"><b>WIN11</b><small>Domain client</small></div><div class="diagram-node"><b>SRV01</b><small>Member server</small></div><div class="diagram-node"><b>Rocky Linux</b><small>Services</small></div></div></div>
+        {% elif p.kind == 'delivery' %}
+        <div class="project-art delivery-art"><div class="diagram-title">CI/CD <span> / WORKFLOW</span></div><div class="pipeline"><div><b>01</b><strong>Commit</strong><small>GitLab</small></div><span>→</span><div><b>02</b><strong>Build</strong><small>Docker</small></div><span>→</span><div><b>03</b><strong>Registry</strong><small>Image</small></div><span>→</span><div><b>04</b><strong>Deploy</strong><small>Minikube</small></div></div><div class="pipeline-foot"><span>source → artifact → runtime</span><span>Learning workflow</span></div></div>
+        {% else %}
+        <div class="project-art recovery-art"><div class="diagram-title">RECOVERY <span> / WORKFLOW</span></div><div class="pipeline"><div><b>◇</b><strong>Config</strong><small>Source</small></div><span>→</span><div><b>▤</b><strong>Backup</strong><small>Archive</small></div><span>→</span><div><b>↺</b><strong>Restore</strong><small>Validate</small></div></div></div>
+        {% endif %}
+        <div class="visual-bottom"><span>Architecture illustration</span><span>›</span></div>
+      </a>
+      {%- endif %}
+      <div class="project-content"><div class="project-status"><span>{{ p.category }}</span><span><i></i>{{ p.state }}</span></div><h3><a href="{{ url_for('project_page',slug=slug) }}">{{ p.title }} <span>{% if p.preview %}<small>Case study</small> {% endif %}›</span></a></h3><p>{{ p.summary }}</p><div class="tags">{% for tool in p.tools %}<span>{{ tool }}</span>{% endfor %}</div>
+{{ album(slug,p) }}
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="toolkit" class="container section reveal">
+  <header class="section-head"><div><p class="eyebrow"><span></span> THE TOOLBOX</p><h2>Technical <span>expertise.</span></h2></div><p>Professional systems administration experience, backed by hands-on DevOps learning.</p></header>
+  <div class="skill-grid">
+  {% for slug,s in skills.items() %}
+    <article class="skill-card"><div class="skill-top"><div class="skill-icon">{{ ['▣','⎇','◉','❯'][loop.index0] }}</div><a href="{{ url_for('skill_page',slug=slug) }}" aria-label="Explore {{ s.title }}">›</a></div><h3>{{ s.title }}</h3><ul>{% for t in s.topics %}<li><span></span>{{ t }}</li>{% endfor %}</ul></article>
+  {% endfor %}</div>
+</section>
+
+<section id="experience" class="container section reveal">
+  <header class="section-head"><div><p class="eyebrow"><span></span> MY CAREER</p><h2>Built on <span>experience.</span></h2></div><p>A foundation in enterprise systems, operational support, and continuous improvement.</p></header>
+  <div class="experience-grid">
+    <div class="career"><article><div class="career-icon">▣</div><div><h3>Systems administration</h3><p>Enterprise Windows and Linux environments, identity services, virtualization and infrastructure operations.</p><details><summary>Areas of experience</summary><ul><li>Windows Server, Active Directory, Group Policy, and DNS</li><li>Linux services, virtualization, and troubleshooting</li><li>Security baselines, patching, and operational support</li></ul></details></div></article><article><div class="career-icon">⌘</div><div><h3>Enterprise technical support</h3><p>Service desk operations and troubleshooting in large enterprise and DoD environments.</p><details><summary>Areas of experience</summary><ul><li>Incident triage and escalation</li><li>Endpoint and identity administration</li><li>Infrastructure troubleshooting and documentation</li></ul></details></div></article><article><div class="career-icon">✦</div><div><h3>Veteran background</h3><p>Bringing discipline, teamwork and mission focus into technology and infrastructure work.</p></div></article></div>
+    <aside class="focus"><p class="eyebrow"><span></span> CURRENT FOCUS</p><h3>Cloud Engineering & DevOps</h3><p>Developing the tools and habits for modern infrastructure delivery.</p><div class="focus-item"><b>Python</b><span>Active learning</span></div><div class="focus-item"><b>Kubernetes</b><span>Hands-on lab</span></div><div class="focus-item"><b>CI/CD</b><span>Practical workflows</span></div><div class="focus-item"><b>Infrastructure as Code</b><span>Learning path</span></div><a class="text-link" href="#projects">View my work ›</a></aside>
+  </div>
+</section>
+
+<section id="journal" class="container section reveal">
+  <header class="section-head"><div><p class="eyebrow"><span></span> FIELD NOTES</p><h2>Engineering <span>journal.</span></h2></div><p>Documenting what I'm building, troubleshooting and learning.</p></header><div class="journal-grid">{% for slug,n in notes.items() %}<article class="journal-card"><span class="journal-topic">◈ {{ n.topic }}</span><h3><a href="{{ url_for('note_page',slug=slug) }}">{{ n.title }}</a></h3><p>{{ n.intro }}</p><a class="text-link" href="{{ url_for('note_page',slug=slug) }}">Read field note ›</a></article>{% endfor %}</div>
+</section>
+
+<section id="connect" class="container contact-section reveal"><div class="contact-panel"><div><p class="eyebrow"><span></span> GET IN TOUCH</p><h2>Let's build<br><span>something reliable.</span></h2><p>Connect with me, explore my work, and follow my journey into cloud engineering.</p></div><div class="contact-actions">{% for key,label in [('github','GitHub'),('linkedin','LinkedIn')] %}{% if socials[key] %}<a class="secondary" href="{{ socials[key] }}" rel="noopener noreferrer">{{ label }}</a>{% endif %}{% endfor %}</div></div></section>
+{{ viewer() }}
+{% endblock %}

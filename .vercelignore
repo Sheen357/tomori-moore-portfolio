@@ -1,0 +1,12 @@
+.vercel/
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+preview/
+dist/
+build_preview.py

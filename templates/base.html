@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081225"><meta name="description" content="Tomori Moore — systems administration, cloud engineering, DevOps and practical infrastructure."><title>{% block title %}Tomori Moore — Sheen Engineering{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='lab.css') }}"></head>
+<body>
+{% from "_icons.html" import symbols %}{{ symbols() }}
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="progress-line"></div><div class="nav-inner"><a class="logo" href="{{ url_for('home') }}"><span class="logo-icon">S<span>/</span></span><span>SHEEN<span class="logo-small">PERSONAL PORTFOLIO</span></span></a><nav aria-label="Main navigation"><a href="{{ url_for('home') }}#about">About</a><a href="{{ url_for('home') }}#homelab">Lab</a><a href="{{ url_for('home') }}#projects">Projects</a><a href="{{ url_for('home') }}#toolkit">Skills</a><a href="{{ url_for('home') }}#experience">Experience</a><a href="{{ url_for('home') }}#journal">Journal</a></nav><a class="nav-cta" href="{{ url_for('home') }}#connect">Connect <span>›</span></a></div></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="footer"><div><a class="logo" href="{{ url_for('home') }}"><span class="logo-icon">S<span>/</span></span><span>SHEEN</span></a><p>Tomori Moore · Personal engineering portfolio</p></div><span>Python · Flask · Web</span></footer>
+<script src="{{ url_for('static',filename='site.js') }}" defer></script><script src="{{ url_for('static',filename='lab.js') }}" defer></script></body></html>

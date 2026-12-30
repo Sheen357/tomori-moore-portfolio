@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug portfolio",
+      "type": "debugpy",
+      "request": "launch",
+      "preLaunchTask": "Prepare portfolio environment",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": { "python": "${workspaceFolder}/.venv/Scripts/python.exe" },
+      "module": "flask",
+      "args": [
+        "--app", "app", "run", "--host", "127.0.0.1", "--port", "5000",
+        "--debug", "--no-debugger", "--no-reload"
+      ],
+      "jinja": true,
+      "console": "internalConsole",
+      "redirectOutput": true,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Running on (http://127\\.0\\.0\\.1:5000)"
+      }
+    }
+  ]
+}

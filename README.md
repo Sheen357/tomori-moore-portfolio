@@ -4,6 +4,15 @@
 
 I use this Flask site to share my work in systems administration, cloud infrastructure and DevOps. The interactive lab walks through my monitoring stack, automation projects and recovery procedures.
 
+## Start in VS Code on Windows
+
+1. Install [Git](https://git-scm.com/downloads/win) and [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed. For uv, run `winget install -e --id astral-sh.uv` in PowerShell. Restart VS Code after installing tools.
+2. Press **Ctrl+Shift+P**, choose **Git: Clone**, and enter `https://github.com/Sheen357/tomori-moore-portfolio.git`. Sign in as **Sheen357** if prompted. Choose a parent folder and open the cloned project. If you already have a clone, open its root folder and pull the latest changes.
+3. Press **Ctrl+Shift+B** to run **Preview portfolio**. The first run prepares Python 3.12 and Flask in the project's `.venv`. Open [the local preview](http://127.0.0.1:5000) when the terminal shows the address. Keep the terminal running while you edit.
+4. Open `templates/index.html` for the homepage or `static/style.css` for styling. Save and refresh the browser to see your changes. Press **Ctrl+C** in the preview terminal to stop Flask.
+
+Choose **Terminal → Run Task → Test portfolio** to run the same checks as GitHub Actions and Vercel. For breakpoints, stop the preview, install the recommended Microsoft Python and Python Debugger extensions, then press **F5** to start **Debug portfolio**. Stop debugging with **Shift+F5**.
+
 ## How changes go live
 
 1. Create a branch for your edits. Run the site checks locally, then push the branch to GitHub.

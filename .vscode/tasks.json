@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Preview portfolio",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run", "--locked", "python", "-m", "flask", "--app", "app",
+        "run", "--host", "127.0.0.1", "--port", "5000",
+        "--debug", "--no-debugger"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test portfolio",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "--locked", "python", "check_site.py"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Prepare portfolio environment",
+      "type": "process",
+      "command": "uv",
+      "args": ["sync", "--locked"],
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    }
+  ]
+}

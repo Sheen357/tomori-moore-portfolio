@@ -1,4 +1,5 @@
 .vercel/
+.vscode/
 .venv/
 .env
 .env.*

@@ -1,4 +1,8 @@
 {% extends "base.html" %}
+{# Render the full attribute so editors don't parse Jinja expressions as CSS. #}
+{% macro css_var(name, value) -%}
+  style="--{{ name }}:{{ value }}"
+{%- endmacro %}
 {% block content %}
 {% from "_galleries.html" import album, viewer %}
 <section id="about" class="container intro">
@@ -34,7 +38,7 @@
       <div class="tile-heading"><span class="tile-icon">⌘</span><h2>My toolbox</h2><a href="#toolkit" aria-label="View technical skills">›</a></div>
       <div class="tools-bento">
         {% for name,icon,color in [('Linux','eac9','#f5c451'),('Docker','e9c3','#73c7ff'),('Kubernetes','eabd','#8a9eff'),('GitLab','ea2b','#ff9c68'),('Python','eb9c','#f7d875'),('PowerShell','eb7d','#8dceff'),('Windows','eca8','#94b9f8'),('Grafana','ea42','#f6a56b')] %}
-        <div><span aria-hidden="true" style="--tool-color:{{color}}">&#x{{ icon }};</span><small>{{ name }}</small></div>
+        <div><span aria-hidden="true" {{ css_var('tool-color', color) }}>&#x{{ icon }};</span><small>{{ name }}</small></div>
         {% endfor %}
       </div>
     </article>
@@ -64,7 +68,7 @@
       <a class="project-visual" href="{{ url_for('project_page',slug=slug) }}" aria-label="Explore {{ p.title }}">
         <div class="visual-top"><span><i></i> {{ p.category }}</span><span></span></div>
         {% if p.kind == 'ops' %}
-        <div class="project-art ops-art"><div class="ops-left"><div class="art-heading">OBSERVABILITY<span> / STACK</span></div><div class="art-node"><i>◉</i><div>Rocky Linux<small>HOST</small></div></div><div class="art-node"><i>▦</i><div>Docker Compose<small>CONTAINERS</small></div></div></div><div class="ops-right"><div class="mock-panel"><div>HOST & CONTAINER METRICS <span>›</span></div><div class="chart-grid"><div class="bars">{% for h in [35,47,31,52,66,48,74,57,83,64,88,72,56,78,65,90] %}<i style="--h:{{ h }}%"></i>{% endfor %}</div></div></div><div class="metric-boxes"><span>Prometheus<small>Collect</small></span><span>Grafana<small>Visualize</small></span><span>Uptime Kuma<small>Check</small></span></div></div></div>
+        <div class="project-art ops-art"><div class="ops-left"><div class="art-heading">OBSERVABILITY<span> / STACK</span></div><div class="art-node"><i>◉</i><div>Rocky Linux<small>HOST</small></div></div><div class="art-node"><i>▦</i><div>Docker Compose<small>CONTAINERS</small></div></div></div><div class="ops-right"><div class="mock-panel"><div>HOST & CONTAINER METRICS <span>›</span></div><div class="chart-grid"><div class="bars">{% for h in [35,47,31,52,66,48,74,57,83,64,88,72,56,78,65,90] %}<i {{ css_var('h', h ~ '%') }}></i>{% endfor %}</div></div></div><div class="metric-boxes"><span>Prometheus<small>Collect</small></span><span>Grafana<small>Visualize</small></span><span>Uptime Kuma<small>Check</small></span></div></div></div>
         {% elif p.kind == 'infra' %}
         <div class="project-art infra-art"><div class="diagram-title">ENTERPRISE LAB <span> / IDENTITY</span></div><div class="diagram-node central"><span>▣</span> <b>Windows Server 2022</b><small>Active Directory · DNS</small></div><div class="diagram-branch"></div><div class="diagram-row"><div class="diagram-node"><b>WIN11</b><small>Domain client</small></div><div class="diagram-node"><b>SRV01</b><small>Member server</small></div><div class="diagram-node"><b>Rocky Linux</b><small>Services</small></div></div></div>
         {% elif p.kind == 'delivery' %}

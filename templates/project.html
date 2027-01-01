@@ -17,6 +17,12 @@
     <div class="tags">{% for t in project.tools %}<span>{{ t }}</span>{% endfor %}</div>
     {%- endif %}
   </header>
+{% if slug == 'operations-stack' %}
+  {% from "_commits.html" import history %}
+  {{ history() }}
+{% elif slug == 'container-delivery' %}
+  <a class="text-link" href="https://github.com/Sheen357/homelab-operations-stack/commit/9137f4e3a6b42bb574562fc352d2c7cd572dca1b" target="_blank" rel="noopener noreferrer">View the CI checks and Kubernetes manifests on GitHub ›</a>
+{% endif %}
 {{ album(slug, project, true) }}
   <div class="detail-body">
     <article>

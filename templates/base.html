@@ -7,4 +7,8 @@
 <header class="header"><div class="progress-line"></div><div class="nav-inner"><a class="logo" href="{{ url_for('home') }}"><span class="logo-icon">S<span>/</span></span><span>SHEEN<span class="logo-small">PERSONAL PORTFOLIO</span></span></a><nav aria-label="Main navigation"><a href="{{ url_for('home') }}#about">About</a><a href="{{ url_for('home') }}#homelab">Lab</a><a href="{{ url_for('home') }}#projects">Projects</a><a href="{{ url_for('home') }}#toolkit">Skills</a><a href="{{ url_for('home') }}#experience">Experience</a><a href="{{ url_for('home') }}#journal">Journal</a></nav><a class="nav-cta" href="{{ url_for('home') }}#connect">Connect <span>›</span></a></div></header>
 <main id="main">{% block content %}{% endblock %}</main>
 <footer class="footer"><div><a class="logo" href="{{ url_for('home') }}"><span class="logo-icon">S<span>/</span></span><span>SHEEN</span></a><p>Tomori Moore · Personal engineering portfolio</p></div><a class="site-source" href="https://github.com/Sheen357/tomori-moore-portfolio" target="_blank" rel="noopener noreferrer">Website source on GitHub ›</a></footer>
-<script src="{{ url_for('static',filename='site.js') }}" defer></script><script src="{{ url_for('static',filename='lab.js') }}" defer></script></body></html>
+<script src="{{ url_for('static',filename='site.js') }}" defer></script><script src="{{ url_for('static',filename='lab.js') }}" defer></script>
+{% if request.host == "tomorimoore.vercel.app" %}
+<script defer src="/_vercel/insights/script.js"></script>
+{% endif %}
+</body></html>

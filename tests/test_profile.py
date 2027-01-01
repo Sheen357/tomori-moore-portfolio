@@ -37,6 +37,14 @@ class ProfileTests(unittest.TestCase):
     def test_configured_linkedin(self):
         self.assertIn('href="https://linkedin.com/in/example"', self.home())
 
+    def test_production_analytics(self):
+        script = b'src="/_vercel/insights/script.js"'
+        client = app.test_client()
+        for path in ("/", "/projects/proxmox-ve/"):
+            live = client.get(path, base_url="https://tomorimoore.vercel.app")
+            self.assertEqual(live.data.count(script), 1)
+            self.assertNotIn(script, client.get(path).data)
+
     def test_static_links(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -50,3 +58,4 @@ class ProfileTests(unittest.TestCase):
                     if asset.is_dir():
                         asset /= "index.html"
                     self.assertTrue(asset.is_file(), f"Missing {link} on {file}")
+

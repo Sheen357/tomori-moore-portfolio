@@ -1,4 +1,4 @@
-# Tomori Moore | Personal Portfolio
+# Personal Website
 
 [Visit my website](https://tomorimoore.vercel.app/) · [Explore my homelab](https://tomorimoore.vercel.app/#homelab) · [View my commits](https://tomorimoore.vercel.app/#commits)
 

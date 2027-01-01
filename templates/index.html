@@ -30,9 +30,9 @@
       <div class="photo-text"><span>Infrastructure &amp; observability</span><h2>My homelab.</h2><p>Build. Monitor. Improve.</p><a class="photo-arrow" href="#homelab" aria-label="Explore my homelab map">›</a></div>
     </article>
     <article class="bento-card focus-card">
-      <div class="tile-heading"><span class="tile-icon">›</span><h2>Current focus</h2></div>
-      <h3>From systems<br>to cloud.</h3><p>Expanding into cloud-native infrastructure and automated delivery.</p>
-      <div class="mini-tags"><span>Python</span><span>Kubernetes</span><span>CI/CD</span><span>IaC · learning</span></div>
+      <div class="tile-heading"><span class="tile-icon">›</span><h2>Current work</h2></div>
+      <h3>Inside my<br>homelab.</h3><p>I’m testing nested virtualization and DNS filtering on two separate hosts.</p>
+      <div class="mini-tags"><a href="/projects/proxmox-ve/"><span>Proxmox VE ›</span></a><a href="/projects/pihole-dns/"><span>Pi-hole ›</span></a></div>
     </article>
     <article class="bento-card toolkit-card">
       <div class="tile-heading"><span class="tile-icon">⌘</span><h2>My toolbox</h2><a href="#toolkit" aria-label="View technical skills">›</a></div>
@@ -67,7 +67,14 @@
       {%- else %}
       <a class="project-visual" href="{{ url_for('project_page',slug=slug) }}" aria-label="Explore {{ p.title }}">
         <div class="visual-top"><span><i></i> {{ p.category }}</span><span></span></div>
-        {% if p.kind == 'ops' %}
+        {% if p.kind in ('pve', 'dns') %}
+        {% set nested = p.kind == 'pve' %}
+        {% set stages = [('Host', 'Windows', 'PowerShell'), ('Hypervisor', 'Hyper-V', '4 vCPUs'), ('VM', 'Proxmox VE', '4 GB RAM')] if nested else [('Client', 'Windows', 'nslookup'), ('Resolver', 'Pi-hole', 'Docker'), ('Result', '2 blocked', '1 resolved')] %}
+        <div class="project-art {{ 'delivery-art' if nested else 'recovery-art' }}">
+          <div class="diagram-title">{{ 'HYPER-V' if nested else 'DNS' }} <span> / {{ 'NESTED LAB' if nested else 'FILTER TEST' }}</span></div>
+          <div class="pipeline">{% for label, name, detail in stages %}<div><b>{{ label }}</b><strong>{{ name }}</strong><small>{{ detail }}</small></div>{% if not loop.last %}<span>→</span>{% endif %}{% endfor %}</div>
+        </div>
+        {% elif p.kind == 'ops' %}
         <div class="project-art ops-art"><div class="ops-left"><div class="art-heading">OBSERVABILITY<span> / STACK</span></div><div class="art-node"><i>◉</i><div>Rocky Linux<small>HOST</small></div></div><div class="art-node"><i>▦</i><div>Docker Compose<small>CONTAINERS</small></div></div></div><div class="ops-right"><div class="mock-panel"><div>HOST & CONTAINER METRICS <span>›</span></div><div class="chart-grid"><div class="bars">{% for h in [35,47,31,52,66,48,74,57,83,64,88,72,56,78,65,90] %}<i {{ css_var('h', h ~ '%') }}></i>{% endfor %}</div></div></div><div class="metric-boxes"><span>Prometheus<small>Collect</small></span><span>Grafana<small>Visualize</small></span><span>Uptime Kuma<small>Check</small></span></div></div></div>
         {% elif p.kind == 'infra' %}
         <div class="project-art infra-art"><div class="diagram-title">ENTERPRISE LAB <span> / IDENTITY</span></div><div class="diagram-node central"><span>▣</span> <b>Windows Server 2022</b><small>Active Directory · DNS</small></div><div class="diagram-branch"></div><div class="diagram-row"><div class="diagram-node"><b>WIN11</b><small>Domain client</small></div><div class="diagram-node"><b>SRV01</b><small>Member server</small></div><div class="diagram-node"><b>Rocky Linux</b><small>Services</small></div></div></div>
@@ -76,7 +83,7 @@
         {% else %}
         <div class="project-art recovery-art"><div class="diagram-title">RECOVERY <span> / WORKFLOW</span></div><div class="pipeline"><div><b>◇</b><strong>Config</strong><small>Source</small></div><span>→</span><div><b>▤</b><strong>Backup</strong><small>Archive</small></div><span>→</span><div><b>↺</b><strong>Restore</strong><small>Validate</small></div></div></div>
         {% endif %}
-        <div class="visual-bottom"><span>Architecture illustration</span><span>›</span></div>
+        <div class="visual-bottom"><span>{{ 'DNS test results' if p.kind == 'dns' else 'Architecture illustration' }}</span><span>›</span></div>
       </a>
       {%- endif %}
       <div class="project-content"><div class="project-status"><span>{{ p.category }}</span><span><i></i>{{ p.state }}</span></div><h3><a href="{{ url_for('project_page',slug=slug) }}">{{ p.title }} <span>{% if p.preview %}<small>Case study</small> {% endif %}›</span></a></h3><p>{{ p.summary }}</p><div class="tags">{% for tool in p.tools %}<span>{{ tool }}</span>{% endfor %}</div>
@@ -84,36 +91,6 @@
       </div>
     </article>
   {% endfor %}
-  </div>
-</section>
-
-<section id="future-projects" class="container section" aria-labelledby="future-heading">
-  {% from "_icons.html" import icon %}
-  <header class="section-head">
-    <div>
-      <p class="eyebrow"><span></span> HOMELAB ROADMAP</p>
-      <h2 id="future-heading">Future <span>projects.</span></h2>
-    </div>
-  </header>
-  <div class="project-grid">
-    <article class="lab-panel project-content">
-      <div class="skill-top">
-        <span class="skill-icon">{{ icon('server') }}</span>
-        <span class="demo-label">Planned</span>
-      </div>
-      <h3>Proxmox VE installation</h3>
-      <p>I’ll install Proxmox VE on a lab server to run Windows and Linux virtual machines. Then I’ll test recovery by restoring a VM from backup.</p>
-      <div class="tags"><span>Virtualization</span><span>Windows</span><span>Linux</span><span>VM backups</span></div>
-    </article>
-    <article class="lab-panel project-content">
-      <div class="skill-top">
-        <span class="skill-icon">{{ icon('network') }}</span>
-        <span class="demo-label">Planned</span>
-      </div>
-      <h3>Pi-hole DNS filtering</h3>
-      <p>I’ll install Pi-hole to block ad and tracking domains across my home network. I’ll check the DNS query log to verify filtering on multiple devices.</p>
-      <div class="tags"><span>DNS</span><span>Blocklists</span><span>Query logs</span></div>
-    </article>
   </div>
 </section>
 

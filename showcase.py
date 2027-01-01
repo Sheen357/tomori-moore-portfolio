@@ -3,8 +3,8 @@ from pathlib import Path
 
 # Each pair represents a host and what runs on it or connects to it.
 LAB = (
-    (("rocky", "Rocky Linux 9", "Monitoring host", "server", "operations-stack",
-      "I use this always-on Linux server to run my monitoring stack. Node Exporter collects host metrics so I can check CPU, memory and disk use in Grafana.",
+    (("rocky", "Rocky Linux 9", "Monitoring and DNS", "server", "operations-stack",
+      "My always-on Rocky Linux host runs Pi-hole and the Flask dashboard I moved from a VM. Node Exporter supplies the host metrics.",
       ("Rocky Linux", "Node Exporter", "Docker")),
      ("docker", "Docker stack", "Observability", "stack", "operations-stack",
       "Docker Compose starts my monitoring services together. Prometheus collects metrics from the host and containers, Grafana displays them and Uptime Kuma checks availability.",
@@ -15,9 +15,9 @@ LAB = (
      ("client", "Windows 11", "Domain client", "monitor", "enterprise-lab",
       "I joined this Windows 11 virtual machine to the lab domain. It gives me a client for testing sign-ins, name resolution and changes to Group Policy.",
       ("Windows 11", "Hyper-V", "Group Policy"))),
-    (("labvm", "Rocky Linux VM", "Container host", "cube", "container-delivery",
-      "A separate Rocky Linux virtual machine gives me room to experiment with Docker images and Kubernetes while the monitoring server keeps running.",
-      ("Rocky Linux", "Docker", "GitLab CI/CD")),
+    (("labvm", "Ubuntu VM", "Kubernetes host", "cube", "container-delivery",
+      "I test container deployments in an Ubuntu VM on Hyper-V. My Proxmox VM runs alongside it on the same Windows host.",
+      ("Ubuntu", "Docker", "GitLab CI/CD")),
      ("minikube", "Minikube", "Local cluster", "cluster", "container-delivery",
       "I use Minikube for a local Kubernetes cluster. With kubectl I can inspect pods, check deployments and follow logs as I work through a release.",
       ("Kubernetes", "Minikube", "kubectl"))),
@@ -26,6 +26,22 @@ LAB = (
 # Each slot has a title, a caption and fallback art. A matching screenshot
 # in static/screenshots/<project>/ replaces the art at render time.
 GALLERIES = {
+    "proxmox-ve": [
+        ("Host layout", "Hyper-V runs the Proxmox VM alongside the existing lab machines.",
+         (("windows", "Windows"), ("stack", "Hyper-V"), ("cube", "Proxmox VE"))),
+        ("Management access", "An external virtual switch connects the Proxmox management interface to the lab network.",
+         (("monitor", "Browser"), ("network", "Virtual switch"), ("server", "Proxmox VE"))),
+        ("KVM checks", "I checked CPU virtualization support, the Intel KVM module and the KVM device before creating a guest.",
+         (("cube", "VT-x"), ("stack", "kvm_intel"), ("check", "/dev/kvm"))),
+    ],
+    "pihole-dns": [
+        ("DNS service", "A dedicated Compose project keeps Pi-hole configuration separate from the monitoring stack.",
+         (("server", "Rocky Linux"), ("stack", "Docker"), ("network", "Pi-hole"))),
+        ("Allowed lookup", "A Windows client queried Pi-hole directly and received public addresses for Google.",
+         (("windows", "Windows"), ("network", "Pi-hole"), ("check", "Resolved"))),
+        ("Blocked lookups", "Pi-hole returned null addresses for two advertising domains, covering IPv4 and IPv6 queries.",
+         (("monitor", "Ad domains"), ("network", "Pi-hole"), ("pulse", "Blocked"))),
+    ],
     "operations-stack": [
         ("Host metrics", "Node Exporter exposes Linux host metrics. Prometheus collects them for Grafana dashboards.",
          (("server", "Node Exporter"), ("database", "Prometheus"), ("chart", "Grafana"))),

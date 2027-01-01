@@ -1,41 +1,22 @@
 {% macro history(home=False) %}
-{% set lab_repo = 'https://github.com/Sheen357/homelab-operations-stack' %}
-{% set lab_commits = [
-  ('9137f4e3a6b42bb574562fc352d2c7cd572dca1b', 'Flask dashboard and CI checks', 'I added the dashboard to Docker Compose and set up GitLab CI to check the Python code before building the image.'),
-  ('6514e2abf5130be791352bddcc477df92170b0e2', 'Prometheus storage limit', 'I set a 1 GB retention limit for metrics to keep monitoring data from filling the lab server’s disk.'),
-  ('d32f749254eec53e3b6521c87e8a9b6d71bb90b0', 'Monitoring with Docker Compose', 'I grouped the monitoring services in one Compose file so I could start them together and keep local settings out of Git.')
-] %}
-{% set portfolio_commits = [
-  ('df301afbc5e1e104d3f798d75c46755d3513bf19', 'Proxmox and Pi-hole case studies', 'I replaced two planned projects with case studies, diagrams and the results of my virtualization and DNS tests.'),
-  ('4fb4e2462163f843a9d2d8bcc6dba03ebeb55446', 'Automated Flask tests', 'I added a GitHub Actions workflow that runs the same tests as the Vercel build on pushes and pull requests to main.')
-] %}
-{% set projects = [('Homelab Operations Stack', lab_repo, lab_commits)] %}
+{% set projects = [('Homelab Operations Stack', 'https://github.com/Sheen357/homelab-operations-stack')] %}
 {% if home %}
-  {% set projects = [('Personal Website', 'https://github.com/Sheen357/tomori-moore-portfolio', portfolio_commits)] + projects %}
+  {% set projects = [('Personal Website', 'https://github.com/Sheen357/tomori-moore-portfolio')] + projects %}
 {% endif %}
-<section id="commits" class="commit-showcase{% if home %} container section{% endif %}" aria-labelledby="commit-title">
+<section id="commits" class="commit-showcase{% if home %} container section{% endif %}" aria-labelledby="repo-title">
   <header class="section-head">
     <div>
       <p class="eyebrow"><span></span> GITHUB</p>
-      <h2 id="commit-title">Selected <span>commits.</span></h2>
+      <h2 id="repo-title">Source <span>code.</span></h2>
     </div>
   </header>
-  {% for name, repo, commits in projects %}
+  {% for name, repo in projects %}
   <div class="repo-heading">
     <h3>{{ name }}</h3>
     <div>
-      <a href="{{ repo }}" aria-label="{{ name }} source code on GitHub" target="_blank" rel="noopener noreferrer">Source code ›</a>
-      <a href="{{ repo }}/commits/main/" aria-label="{{ name }} commit history on GitHub" target="_blank" rel="noopener noreferrer">Full history ›</a>
+      <a href="{{ repo }}" aria-label="{{ name }} repository on GitHub" target="_blank" rel="noopener noreferrer">Repository ›</a>
+      <a href="{{ repo }}/commits/main/" aria-label="{{ name }} history on GitHub" target="_blank" rel="noopener noreferrer">Full history ›</a>
     </div>
-  </div>
-  <div class="commit-list">
-    {% for sha, title, description in commits %}
-    <a href="{{ repo }}/commit/{{ sha }}" target="_blank" rel="noopener noreferrer" class="commit-row">
-      <code>{{ sha[:7] }}</code>
-      <div><h4>{{ title }}</h4><p>{{ description }}</p></div>
-      <span>View changes ›</span>
-    </a>
-    {% endfor %}
   </div>
   {% endfor %}
 </section>

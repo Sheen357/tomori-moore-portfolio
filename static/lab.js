@@ -1,6 +1,6 @@
 'use strict';
 
-// Keep these interactions local to this page. No server or shell is contacted.
+// The lab map and terminal run locally in the browser.
 function choose(buttons, selected) {
   buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
 }
@@ -190,6 +190,51 @@ function galleryViewer(dialog) {
   });
   dialog.addEventListener('close', () => stage.replaceChildren());
 }
+
+function rockyHeartbeat(panel) {
+  // Use the read-only badge. The ping URL stays on Rocky.
+  const badge = 'https://healthchecks.io/b/3/879c4e79-80ee-4160-97e5-7def2d1b6418.json';
+  const label = panel.querySelector('.heartbeat-state');
+  const states = new Map([['up', 'Online'], ['late', 'Late'], ['down', 'Down']]);
+  let timer;
+  let request;
+
+  async function refresh() {
+    clearTimeout(timer);
+    request?.abort();
+    if (document.hidden) return;
+
+    const current = new AbortController();
+    request = current;
+    const timeout = setTimeout(() => current.abort(), 7000);
+    let state = 'unknown';
+    try {
+      const response = await fetch(badge, {
+        signal: current.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (data.total === 1 && states.has(data.status)) state = data.status;
+      }
+    } catch {
+      // If the badge is unreachable, leave the status unknown.
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (current !== request || document.hidden) return;
+    if (panel.dataset.state !== state) {
+      panel.dataset.state = state;
+      label.textContent = states.get(state) || 'Unknown';
+    }
+    timer = setTimeout(refresh, 60000);
+  }
+
+  document.addEventListener('visibilitychange', refresh);
+  refresh();
+}
+
+const heartbeatPanel = document.querySelector('.rocky-heartbeat');
+if (heartbeatPanel) rockyHeartbeat(heartbeatPanel);
 
 const mapPanel = document.querySelector('.lab-map');
 if (mapPanel) {

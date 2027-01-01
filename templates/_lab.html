@@ -43,10 +43,17 @@
     <section class="lab-panel status-panel" id="status" aria-labelledby="status-heading">
       <header class="lab-panel-header">
         <h3 id="status-heading">{{ icon('pulse') }}System status</h3>
-        <span class="snapshot-label">Snapshot</span>
       </header>
       <div class="status-body">
-        <p class="snapshot-date">Last updated <time datetime="2027-01-01">January 1, 2027</time></p>
+        <details class="rocky-heartbeat" data-state="unknown">
+          <summary>
+            {{ icon('server') }}
+            <span><strong>Rocky Linux 9</strong><small>Heartbeat every 5 min</small></span>
+            <span class="heartbeat-state" role="status">Unknown</span>
+          </summary>
+          <p>I run Grafana on Rocky, so I use Healthchecks.io to monitor the server from outside my network. It emails me after seven minutes without a check-in.</p>
+        </details>
+        <p class="snapshot-date">Resource snapshots · <time datetime="2027-01-01">January 1, 2027</time></p>
 {% for slug, frame, name, metrics in [
     ('operations-stack', 0, 'Rocky Linux', [('CPU', '7.6%'), ('Memory', '42.6%'), ('Disk', '21.0%')]),
     ('proxmox-ve', 1, 'Proxmox VE', [('CPU', '1.31%'), ('Memory', '40.94%'), ('Disk', '15.91%')])

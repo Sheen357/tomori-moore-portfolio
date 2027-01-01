@@ -149,11 +149,61 @@
   .machine .line-icon { width: 1.3rem; height: 1.3rem; }
 }
 
-/* Response time samples and portfolio command line */
+/* Server heartbeat, resource snapshots and portfolio terminal */
 .lab-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 14px; }
 .lab-panel-header { display: flex; align-items: center; justify-content: space-between; padding: 1.08rem var(--panel-pad); gap: .6rem; border-bottom: 1px solid var(--line); }
 .lab-panel-header h3 .line-icon, .project-album h2 .line-icon { color: var(--accent); }
-.snapshot-label { color: #b7d7ff; background: #1a375f; border: 1px solid var(--tile-edge); border-radius: 6px; font: 500 .785rem/1.3 var(--mono); padding: .3rem .54rem; white-space: nowrap; }
+.rocky-heartbeat {
+  --signal: #bfd0e5;
+  container-type: inline-size;
+  background: linear-gradient(110deg, #15335b, #0c203d 75%);
+  border: 1px solid #40638f;
+  border-radius: 12px;
+}
+.rocky-heartbeat[data-state="up"] { --signal: #63edb8; }
+.rocky-heartbeat[data-state="late"] { --signal: #ffce71; }
+.rocky-heartbeat[data-state="down"] { --signal: #ff909c; }
+.rocky-heartbeat summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .85rem;
+  padding: 1rem;
+  list-style: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.rocky-heartbeat summary::-webkit-details-marker { display: none; }
+.rocky-heartbeat summary:hover { background: #87c3ff0a; }
+.rocky-heartbeat summary::after {
+  content: "";
+  width: .42rem; height: .42rem;
+  margin: 0 .15rem .2rem 0;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.rocky-heartbeat[open] summary::after { transform: rotate(225deg); margin-bottom: -.2rem; }
+.rocky-heartbeat .line-icon { color: #9dd4ff; width: 1.75rem; height: 1.75rem; }
+.rocky-heartbeat small { display: block; color: var(--copy); font-size: .83rem; }
+.rocky-heartbeat p { margin: 0; padding: 0 1rem 1rem; font-size: .875rem; color: var(--copy); }
+.heartbeat-state { display: inline-flex; align-items: center; gap: .55rem; color: var(--signal); font-size: .9rem; font-weight: 650; }
+.heartbeat-state::before {
+  content: "";
+  width: .55rem; height: .55rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 12%, transparent);
+}
+@container (max-width: 23rem) {
+  .rocky-heartbeat summary { grid-template-columns: minmax(0, 1fr) auto auto; gap: .65rem; padding: .8rem; }
+  .rocky-heartbeat .line-icon { display: none; }
+}
+@container (max-width: 16rem) {
+  .rocky-heartbeat summary { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem; }
+  .heartbeat-state { grid-row: 2; }
+  .rocky-heartbeat summary::after { grid-column: 2; grid-row: 1; }
+}
 .status-body, .terminal-body { padding: 1.2rem var(--panel-pad); }
 #viewer-index button[aria-pressed="true"] { color: var(--profile-ink); background: var(--accent-fill); }
 .status-body { display: grid; gap: 1rem; }
@@ -216,7 +266,6 @@
   .lab-shortcuts a { font-size: .81rem; padding-inline: .5rem; }
   .lab-panel-header { gap: .3rem; }
   .lab-panel-header h3 { gap: .35rem; font-size: 1rem; }
-  .snapshot-label { font-size: .75rem; padding-inline: .28rem; }
   .node-identity { gap: .7rem; }
   .node-identity h3 { font-size: 1.125rem; }
 }
@@ -329,25 +378,10 @@
   .machine + .machine::before, .art-node-item + .art-node-item::before { background: CanvasText; }
 }
 
-/* Public GitHub history shared by the homepage and the monitoring case study. */
+/* GitHub links on the homepage and the monitoring case study. */
 .commit-showcase { scroll-margin-top: 1.5rem; }
 .detail .commit-showcase { margin-top: 3rem; }
 .commit-showcase .section-head { flex-wrap: wrap; gap: 1rem; }
-.commit-list { border-radius: 15px; border: 1px solid var(--line); background: var(--panel); }
-.commit-row { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; padding: 1.4rem 1.6rem; align-items: center; }
-.commit-row + .commit-row { border-top: 1px solid var(--line); }
-.commit-row code { color: #a4d9ff; background: #112e4d; padding: .38rem .65rem; border-radius: 6px; font: 500 .9rem var(--mono); }
-.commit-row h4 { color: #f3f7ff; font-size: 1.1rem; line-height: 1.3; margin: 0; }
-.commit-row p { margin: .35rem 0 0; max-width: 76ch; color: #b7cbe1; font-size: .94rem; line-height: 1.55; }
-.commit-row > span { color: #94d2ff; font-size: .875rem; font-weight: 600; }
-.commit-row:is(:hover,:focus-visible) { background: #508eff12; }
-.commit-row:is(:hover,:focus-visible) > span { text-decoration: underline; }
-@media(max-width:700px) {
-  .commit-row { grid-template-columns: auto 1fr; gap: .8rem; padding: 1.1rem; }
-  .commit-row > div { grid-area: 2 / 1 / 3 / 3; }
-  .commit-row > span { justify-self: end; }
-}
-
 .repo-heading, .repo-heading > div { display: flex; align-items: center; gap: .65rem 1.3rem; flex-wrap: wrap; }
 .repo-heading { justify-content: space-between; margin: 1.8rem 0 .85rem; }
 .repo-heading h3 { margin: 0; color: #f3f7ff; font-size: 1.25rem; }

@@ -20,63 +20,6 @@ function labMap(root) {
   }
 }
 
-// These examples illustrate the chart layout and do not represent lab uptime.
-const sampleTimes = {
-  'Prometheus': {
-    1: [28,30,26,27,33,31,39,36,29,31,29,30,33,32,39,45,36,34,30,31,28,29,33,30,32],
-    24: [34,32,37,39,35,47,36,31,29,28,31,32,34,42,35,32,29,27,26,28,34,31,33,28,32]
-  },
-  'Grafana': {
-    1: [65,60,62,74,82,74,65,64,66,68,69,63,62,66,63,65,70,75,73,83,70,72,69,67,66],
-    24: [60,67,63,65,67,61,65,73,75,81,76,70,61,59,62,65,74,78,90,73,72,75,67,65,66]
-  },
-  'cAdvisor': {
-    1: [18,16,16,14,15,18,19,18,17,24,18,20,15,16,16,19,21,20,18,16,14,16,18,16,19],
-    24: [16,15,16,15,16,23,20,18,17,19,16,14,15,19,20,25,21,20,18,17,16,19,18,18,19]
-  },
-  'Uptime Kuma': {
-    1: [37,36,42,44,43,38,35,40,37,40,43,42,37,34,31,37,35,42,44,39,36,35,37,38,41],
-    24: [45,43,41,42,47,50,47,40,36,37,34,43,41,39,42,45,43,38,39,37,34,37,38,37,41]
-  }
-};
-
-function statusDashboard(root) {
-  const services = root.querySelectorAll('[data-service]');
-  const ranges = root.querySelectorAll('[data-hours]');
-  let selected = services[0], range = ranges[0];
-  function draw() {
-    const name = selected.dataset.service, hours = range.dataset.hours;
-    const values = sampleTimes[name][hours];
-    const min = Math.min(...values), max = Math.max(...values);
-    const points = values.map((value, i) => [
-      3 + 472 * i / (values.length - 1),
-      84 - 74 * (value - min) / Math.max(1, max - min)
-    ]);
-    const line = 'M' + points.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join(' L');
-    root.querySelector('#trend-line').setAttribute('d', line);
-    root.querySelector('#trend-fill').setAttribute('d', line + ' L475 92H3Z');
-    root.querySelector('#trend-dot').setAttribute('cy', points[points.length - 1][1]);
-    const period = hours === '1' ? 'Past hour' : 'Past 24 hours';
-    root.querySelector('#trend-title').textContent = name + ' sample response times in ms. ' + period + '. ' + values.join(', ');
-    root.querySelector('#metric-name').textContent = name + ' response time';
-    root.querySelector('#metric-service').textContent = name + ' sample, ' + period + ', ';
-    root.querySelector('#metric-value').textContent = values[values.length - 1];
-    root.querySelector('#trend-period').textContent = period;
-    root.querySelector('#trend-stats').textContent = 'Low ' + min + ' ms · High ' + max + ' ms';
-  }
-  services.forEach(button => button.addEventListener('click', () => {
-    selected = button;
-    choose(services, button);
-    draw();
-  }));
-  ranges.forEach(button => button.addEventListener('click', () => {
-    range = button;
-    choose(ranges, button);
-    draw();
-  }));
-  draw();
-}
-
 function portfolioTerminal(root) {
   const form = root.querySelector('form');
   const input = form.querySelector('input');
@@ -139,9 +82,10 @@ function portfolioTerminal(root) {
         link('Explore the homelab map', '#homelab');
         break;
       case 'status':
-        print('Sample data · Latest response times');
-        Object.entries(sampleTimes).forEach(([name, series]) => {
-          print(name + ' · Up · ' + series[1][series[1].length - 1] + ' ms');
+        print(document.querySelector('.snapshot-date').textContent);
+        document.querySelectorAll('.snapshot').forEach(card => {
+          const values = [...card.querySelectorAll('.readings > span')].map(item => item.textContent.trim());
+          print([card.querySelector('strong').textContent, ...values].join(' · '));
         });
         link('View status dashboard', '#status');
         break;
@@ -250,7 +194,6 @@ function galleryViewer(dialog) {
 const mapPanel = document.querySelector('.lab-map');
 if (mapPanel) {
   labMap(mapPanel);
-  statusDashboard(document.getElementById('status'));
   portfolioTerminal(document.getElementById('terminal'));
 }
 const galleryDialog = document.getElementById('gallery-viewer');

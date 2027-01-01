@@ -27,15 +27,15 @@ LAB = (
 # in static/screenshots/<project>/ replaces the art at render time.
 GALLERIES = {
     "proxmox-ve": [
-        ("Host layout", "Hyper-V runs the Proxmox VM alongside the existing lab machines.",
+        ("Proxmox installation", "I chose a 100 GiB virtual disk for the Proxmox VE installation inside Hyper-V.",
          (("windows", "Windows"), ("stack", "Hyper-V"), ("cube", "Proxmox VE"))),
-        ("Management access", "An external virtual switch connects the Proxmox management interface to the lab network.",
+        ("Proxmox resource usage", "The node used 1.56 GiB of RAM and 5.57 GiB of root storage when I checked it.",
          (("monitor", "Browser"), ("network", "Virtual switch"), ("server", "Proxmox VE"))),
-        ("KVM checks", "I checked CPU virtualization support, the Intel KVM module and the KVM device before creating a guest.",
+        ("CPU and I/O delay", "I compared CPU usage and I/O delay in the Proxmox summary view.",
          (("cube", "VT-x"), ("stack", "kvm_intel"), ("check", "/dev/kvm"))),
     ],
     "pihole-dns": [
-        ("DNS service", "A dedicated Compose project keeps Pi-hole configuration separate from the monitoring stack.",
+        ("Pi-hole setup", "Pi-hole loaded 85,917 domains before I sent the first DNS queries.",
          (("server", "Rocky Linux"), ("stack", "Docker"), ("network", "Pi-hole"))),
         ("Allowed lookup", "A Windows client queried Pi-hole directly and received public addresses for Google.",
          (("windows", "Windows"), ("network", "Pi-hole"), ("check", "Resolved"))),
@@ -43,7 +43,7 @@ GALLERIES = {
          (("monitor", "Ad domains"), ("network", "Pi-hole"), ("pulse", "Blocked"))),
     ],
     "operations-stack": [
-        ("Host metrics", "Node Exporter exposes Linux host metrics. Prometheus collects them for Grafana dashboards.",
+        ("Linux monitoring dashboard", "I built a Flask dashboard to show host metrics from Prometheus alongside four service checks.",
          (("server", "Node Exporter"), ("database", "Prometheus"), ("chart", "Grafana"))),
         ("Container monitoring", "cAdvisor provides CPU and memory metrics for the containers in my Docker stack.",
          (("stack", "Docker"), ("pulse", "cAdvisor"), ("chart", "Metrics"))),

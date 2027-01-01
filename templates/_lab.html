@@ -43,37 +43,24 @@
     <section class="lab-panel status-panel" id="status" aria-labelledby="status-heading">
       <header class="lab-panel-header">
         <h3 id="status-heading">{{ icon('pulse') }}System status</h3>
-        <span class="demo-label">Demo data</span>
+        <span class="snapshot-label">Snapshot</span>
       </header>
       <div class="status-body">
-        <div class="metric-top">
-          <div><span class="metric-name" id="metric-name">Prometheus response time</span>
-            <div class="metric-number" aria-live="polite" aria-atomic="true"><span class="sr-only" id="metric-service">Prometheus</span><strong id="metric-value">32</strong> ms</div>
-          </div>
-          <div class="range" role="group" aria-label="Sample time range">
-            <button type="button" aria-pressed="true" data-hours="1" aria-label="1 hour">1h</button>
-            <button type="button" aria-pressed="false" data-hours="24" aria-label="24 hours">24h</button>
-          </div>
-        </div>
-        <figure class="trend">
-          <svg viewBox="0 0 480 92" preserveAspectRatio="none" role="img" aria-labelledby="trend-title">
-            <title id="trend-title">Prometheus sample response times</title>
-            <defs><linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#409fff" stop-opacity=".5"/><stop offset="1" stop-color="#409fff" stop-opacity=".015"/></linearGradient></defs>
-            <path d="M3 10H476M3 47H476M3 84H476" fill="none" stroke="#385688" stroke-dasharray="4 5" />
-            <path id="trend-fill" fill="url(#area-fill)"/>
-            <path id="trend-line" stroke="#80c8ff" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-            <circle id="trend-dot" cx="475" cy="47" r="4" fill="#cbeaff" stroke="#368dff" stroke-width="2"/>
-          </svg>
-          <figcaption><span id="trend-period">Past hour</span><span id="trend-stats"></span></figcaption>
-        </figure>
-        <p class="service-title">Select a service to chart its sample response times.</p>
-        <div class="service-grid" role="group" aria-label="Service to chart">
-{% for service in ['Prometheus','Grafana','cAdvisor','Uptime Kuma'] %}
-          <button type="button" class="service" data-service="{{ service }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
-            <span>{{ service }}</span><span class="service-state">{{ icon('check') }}Up</span>
-          </button>
+        <p class="snapshot-date">Last updated <time datetime="2027-01-01">January 1, 2027</time></p>
+{% for slug, frame, name, metrics in [
+    ('operations-stack', 0, 'Rocky Linux', [('CPU', '7.6%'), ('Memory', '42.6%'), ('Disk', '21.0%')]),
+    ('proxmox-ve', 1, 'Proxmox VE', [('CPU', '1.31%'), ('Memory', '40.94%'), ('Disk', '15.91%')])
+] %}
+        <button type="button" class="snapshot" data-gallery="{{ slug }}" data-frame="{{ frame }}" aria-haspopup="dialog">
+          <span class="snapshot-head"><strong>{{ name }}</strong><span>View capture</span></span>
+          <span class="readings">
+{% for label, value in metrics %}
+            <span>{{ label }} <b>{{ value }}</b><meter min="0" max="100" value="{{ value[:-1] }}" aria-label="{{ name }} {{ label }}"></meter></span>
 {% endfor %}
-        </div>
+          </span>
+        </button>
+{% endfor %}
+        <p class="snapshot-note">All four monitoring services responded when checked.</p>
       </div>
     </section>
     <section class="lab-panel portfolio-terminal" id="terminal" aria-labelledby="terminal-title">
@@ -95,5 +82,5 @@
       </div>
     </section>
   </div>
-  <noscript>Enable JavaScript to switch systems, explore the sample data and use the terminal.</noscript>
+  <noscript>Enable JavaScript to switch systems, open screenshots and use the terminal.</noscript>
 </section>

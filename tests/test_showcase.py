@@ -31,13 +31,15 @@ class ShowcaseTests(unittest.TestCase):
                     self.assertIn(project, PROJECTS)
                     self.assertIn(f'href="/projects/{project}/"', home)
 
-    def test_sample_dashboard_and_portfolio_commands(self):
+    def test_snapshot_dashboard_and_portfolio_commands(self):
         home = self.page()
-        self.assertIn("Demo data", home)
-        for service in ("Prometheus", "Grafana", "cAdvisor", "Uptime Kuma"):
-            self.assertIn(f'data-service="{service}"', home)
-        for hours in (1, 24):
-            self.assertIn(f'data-hours="{hours}"', home)
+        self.assertNotIn("Demo data", home)
+        self.assertIn('datetime="2027-01-01"', home)
+        for slug, index in (("operations-stack", 0), ("proxmox-ve", 1)):
+            self.assertIn(f'data-gallery="{slug}" data-frame="{index}"', home)
+            self.assertEqual(gallery_for(slug)[index]["label"], "Screenshot")
+        for value in ("7.6%", "42.6%", "21.0%", "1.31%", "40.94%", "15.91%"):
+            self.assertIn(value, home)
         self.assertIn('id="shell-entry"', home)
         self.assertIn('id="shell-log"', home)
         for command in ("whoami", "skills", "projects", "homelab", "status", "gallery", "clear"):
@@ -46,7 +48,7 @@ class ShowcaseTests(unittest.TestCase):
     def test_project_galleries(self):
         home = self.page()
         self.assertEqual(set(GALLERIES), set(PROJECTS))
-        self.assertEqual(home.count('data-frame="'), 3 * len(PROJECTS))
+        self.assertEqual(home.count('class="album-tile"'), 3 * len(PROJECTS))
         self.assertEqual(home.count('id="gallery-viewer"'), 1)
         for slug in PROJECTS:
             with self.subTest(slug=slug):

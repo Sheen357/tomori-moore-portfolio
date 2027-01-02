@@ -20,7 +20,8 @@ class ShowcaseTests(unittest.TestCase):
 
     def test_map_points_to_unique_details_and_projects(self):
         home = self.page()
-        self.assertEqual(home.count('data-node="'), 6)
+        self.assertEqual(home.count('data-node="'), 7)
+        self.assertIn('data-node="pihole"', home)
         for branch in LAB:
             for key, name, role, symbol, project, description, tools in branch:
                 with self.subTest(key=key):
@@ -35,7 +36,7 @@ class ShowcaseTests(unittest.TestCase):
         home = self.page()
         self.assertNotIn("Demo data", home)
         self.assertIn('datetime="2027-01-01"', home)
-        for slug, index in (("operations-stack", 0), ("proxmox-ve", 1)):
+        for slug, index in (("operations-stack", 0), ("proxmox-ve", 1), ("pihole-dns", 3)):
             self.assertIn(f'data-gallery="{slug}" data-frame="{index}"', home)
             self.assertEqual(gallery_for(slug)[index]["label"], "Screenshot")
         for value in ("7.6%", "42.6%", "21.0%", "1.31%", "40.94%", "15.91%"):
@@ -48,7 +49,7 @@ class ShowcaseTests(unittest.TestCase):
     def test_project_galleries(self):
         home = self.page()
         self.assertEqual(set(GALLERIES), set(PROJECTS))
-        self.assertEqual(home.count('class="album-tile"'), 3 * len(PROJECTS))
+        self.assertEqual(home.count('class="album-tile"'), 3 * len(PROJECTS) + 3)
         self.assertEqual(home.count('id="gallery-viewer"'), 1)
         for slug in PROJECTS:
             with self.subTest(slug=slug):
@@ -56,7 +57,7 @@ class ShowcaseTests(unittest.TestCase):
                 self.assertIn(f'data-frames="{slug}"', home)
                 detail = self.page(f"/projects/{slug}/")
                 self.assertIn(f'data-album="{slug}"', detail)
-                self.assertEqual(detail.count('data-frame="'), 3)
+                self.assertEqual(detail.count('data-frame="'), 6 if slug == "pihole-dns" else 3)
                 self.assertEqual(detail.count('id="gallery-viewer"'), 1)
                 for title, caption, art in GALLERIES[slug]:
                     self.assertIn(f'data-title="{title}"', detail)

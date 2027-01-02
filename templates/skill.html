@@ -1,2 +1,5 @@
 {% extends "base.html" %}{% block title %}{{ skill.title }} — Sheen{% endblock %}
-{% block content %}<div class="shell detail"><a class="back" href="{{ url_for('home') }}#toolkit">Technical toolbox</a><header class="detail-hero"><p class="kicker">TECHNICAL TOOLBOX</p><h1>{{ skill.title }}<span>.</span></h1></header><div class="detail-body"><article><h2>Focus areas</h2><ul>{% for t in skill.topics %}<li>{{ t }}</li>{% endfor %}</ul><a class="primary" href="{{ url_for('project_page',slug=skill.project) }}">View related project ›</a></article></div></div>{% endblock %}
+{% block content %}<div class="shell detail"><a class="back" href="{{ url_for('home') }}#toolkit">Technical toolbox</a><header class="detail-hero"><p class="kicker">TECHNICAL TOOLBOX</p><h1>{{ skill.title }}<span>.</span></h1></header><div class="detail-body"><article><h2>Focus areas</h2><ul>{% for t in skill.topics %}<li>{{ t }}</li>{% endfor %}</ul><a class="primary" href="{{ url_for('project_page',slug=skill.project) }}">{% if skill.title == 'Automation' %}Backup workflow{% else %}View related project{% endif %} ›</a>
+{% if skill.title == 'Automation' %}
+<p><a class="text-link" href="{{ url_for('project_page', slug='mori-gaming-today') }}">Mori Gaming Today ›</a></p>
+{% endif %}</article></div></div>{% endblock %}

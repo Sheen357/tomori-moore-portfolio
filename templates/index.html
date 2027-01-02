@@ -31,7 +31,7 @@
     </article>
     <article class="bento-card focus-card">
       <div class="tile-heading"><span class="tile-icon">›</span><h2>Current work</h2></div>
-      <h3>Inside my<br>homelab.</h3><p>I’m testing nested virtualization and DNS filtering on two separate hosts.</p>
+      <h3>Inside my<br>homelab.</h3><p>I run network-wide DNS filtering on Rocky Linux and test Proxmox on Hyper-V.</p>
       <div class="mini-tags"><a href="/projects/proxmox-ve/"><span>Proxmox VE ›</span></a><a href="/projects/pihole-dns/"><span>Pi-hole ›</span></a></div>
     </article>
     <article class="bento-card toolkit-card">
@@ -72,9 +72,9 @@
         <div class="visual-top"><span><i></i> {{ p.category }}</span><span></span></div>
         {% if p.kind in ('pve', 'dns') %}
         {% set nested = p.kind == 'pve' %}
-        {% set stages = [('Host', 'Windows', 'PowerShell'), ('Hypervisor', 'Hyper-V', '4 vCPUs'), ('VM', 'Proxmox VE', '4 GB RAM')] if nested else [('Client', 'Windows', 'nslookup'), ('Resolver', 'Pi-hole', 'Docker'), ('Result', '2 blocked', '1 resolved')] %}
+        {% set stages = [('Host', 'Windows', 'PowerShell'), ('Hypervisor', 'Hyper-V', '4 vCPUs'), ('VM', 'Proxmox VE', '4 GB RAM')] if nested else [('Clients', '14 active', 'DHCP'), ('Resolver', 'Pi-hole', '5,099 queries'), ('Blocked', '257', '5.0%')] %}
         <div class="project-art {{ 'delivery-art' if nested else 'recovery-art' }}">
-          <div class="diagram-title">{{ 'HYPER-V' if nested else 'DNS' }} <span> / {{ 'NESTED LAB' if nested else 'FILTER TEST' }}</span></div>
+          <div class="diagram-title">{{ 'HYPER-V' if nested else 'DNS' }} <span> / {{ 'NESTED LAB' if nested else 'NETWORK ROLLOUT' }}</span></div>
           <div class="pipeline">{% for label, name, detail in stages %}<div><b>{{ label }}</b><strong>{{ name }}</strong><small>{{ detail }}</small></div>{% if not loop.last %}<span>→</span>{% endif %}{% endfor %}</div>
         </div>
         {% elif p.kind == 'ops' %}
@@ -86,7 +86,7 @@
         {% else %}
         <div class="project-art recovery-art"><div class="diagram-title">RECOVERY <span> / WORKFLOW</span></div><div class="pipeline"><div><b>◇</b><strong>Config</strong><small>Source</small></div><span>→</span><div><b>▤</b><strong>Backup</strong><small>Archive</small></div><span>→</span><div><b>↺</b><strong>Restore</strong><small>Validate</small></div></div></div>
         {% endif %}
-        <div class="visual-bottom"><span>{{ 'DNS test results' if p.kind == 'dns' else 'Architecture illustration' }}</span><span>›</span></div>
+        <div class="visual-bottom"><span>{{ 'Snapshot · Jan 2, 2027' if p.kind == 'dns' else 'Architecture illustration' }}</span><span>›</span></div>
       </a>
       {%- endif %}
       <div class="project-content"><div class="project-status"><span>{{ p.category }}</span><span><i></i>{{ p.state }}</span></div><h3><a href="{{ url_for('project_page',slug=slug) }}">{{ p.title }} <span>{% if p.preview %}<small>Case study</small> {% endif %}›</span></a></h3><p>{{ p.summary }}</p><div class="tags">{% for tool in p.tools %}<span>{{ tool }}</span>{% endfor %}</div>

@@ -55,6 +55,7 @@
   position: relative;
   min-width: 0;
 }
+.lan-branch { grid-auto-rows: minmax(4rem, auto); align-content: start; }
 .lan-branch.on-path { --wire: var(--active); }
 .lan-branch::before {
   content: "";
@@ -144,7 +145,7 @@
 @container (max-width: 430px) {
   .map-head { margin-bottom: 1rem; }
   .lan { --seam: 1.4rem; }
-  .lan-branch { padding-inline: .19rem; grid-template-rows: 6.2rem 6.2rem; }
+  .lan-branch { padding-inline: .19rem; grid-auto-rows: 6.2rem; }
   .machine { font-size: .84rem; padding: .4rem .12rem; overflow-wrap: anywhere; }
   .machine .line-icon { width: 1.3rem; height: 1.3rem; }
 }
@@ -387,3 +388,7 @@
 .repo-heading h3 { margin: 0; color: #f3f7ff; font-size: 1.25rem; }
 .repo-heading a, .footer .site-source { color: #94d2ff; font-size: .9rem; font-weight: 600; }
 .repo-heading a:hover, .footer .site-source:hover { text-decoration: underline; }
+
+@media (min-width: 761px) {
+  .journal-grid:has(> article:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

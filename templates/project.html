@@ -39,6 +39,11 @@
       <h3>Technology</h3>
       <ul>{% for t in project.tools %}<li>{{ t }}</li>{% endfor %}</ul>
       <p class="detail-state">{{ project.state }}</p>
+      {% if slug == "pihole-dns" %}
+      <h3>Related work</h3>
+      <p><a class="text-link" href="{{ url_for('note_page', slug='pihole-exporter') }}">Troubleshooting the exporter ›</a></p>
+      <p><a class="text-link" href="{{ url_for('project_page', slug='backup-recovery') }}">Backup workflow ›</a></p>
+      {% endif %}
     </aside>
   </div>
 </div>

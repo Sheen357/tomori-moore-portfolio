@@ -21,21 +21,23 @@ PROJECTS = {
         next="Boot a Linux guest inside Proxmox, verify network access and test a restore from backup.",
     ),
     "pihole-dns": dict(
-        title="Pi-hole DNS Filtering", category="Infrastructure", kind="dns", state="Tested",
-        summary="I deployed Pi-hole on Rocky Linux and tested three DNS lookups from Windows. A public site resolved and both advertising domains were blocked.",
-        tools=["Pi-hole", "Docker Compose", "Rocky Linux", "DNS"],
-        problem="I wanted to test DNS filtering without changing how other devices on the network reached the internet.",
+        title="Pi-hole DNS Filtering", category="Infrastructure", kind="dns", state="Deployed",
+        summary="I rolled out DNS filtering across my home network, built a 10-panel Grafana dashboard and automated Pi-hole configuration backups with Ansible.",
+        tools=["Rocky Linux 9", "Docker Compose", "Pi-hole", "Prometheus", "Grafana", "Ansible"],
+        problem="A successful lookup on one PC told me the resolver worked. Before changing DNS for the household, I wanted to know when lookups failed, how much traffic Pi-hole blocked and whether I could back up the configuration without interrupting service.",
         implementation=[
-            "Chose an always-on physical host so workstation restarts would leave the DNS service running.",
-            "Created a separate Docker Compose project with persistent storage, Cloudflare upstream resolvers and DHCP disabled.",
-            "Directed individual nslookup requests to Pi-hole from Windows, leaving the router’s DNS settings unchanged.",
+            "I ran Pi-hole in Docker on an always-on Rocky Linux host. From Windows, I confirmed that a public site resolved and two advertising domains were blocked.",
+            "I used Uptime Kuma to test a DNS lookup every minute. When the metrics exporter returned HTTP 401, I tested the Pi-hole API directly, replaced the rejected app password and verified the new one before reconnecting the exporter.",
+            "I added the exporter as the fourth Prometheus target. Grafana charts query volume, blocking and cache hits from samples collected every 30 seconds.",
+            "I reserved the server’s address and configured the router to distribute Pi-hole through DHCP. A Windows lookup confirmed that the client was using Pi-hole by default.",
+            "I wrote an Ansible playbook to export Pi-hole settings with Teleporter and check the ZIP for errors. I tested the systemd service, reviewed its journal and scheduled it for 3 AM daily.",
         ],
-        outcome="Google returned public IPv4 and IPv6 addresses. Both DoubleClick queries returned the blocking addresses 0.0.0.0 and ::. The test covered these three lookups only.",
-        next="Use Pi-hole as the default resolver on one PC and check the query log for false positives before expanding coverage.",
+        outcome="On January 2, 2027, Pi-hole showed 14 active clients and 257 blocked queries out of 5,099. Both the manual playbook run and the systemd service test produced archives that passed integrity checks.",
+        next="Test an archive restore in an isolated instance and plan a second resolver for maintenance windows.",
     ),
     "operations-stack": dict(
         title="Homelab Operations Stack", category="Observability", kind="ops", state="Migrated",
-        summary="I moved my Flask dashboard from a Hyper-V VM to a physical Rocky Linux server and verified all three Prometheus targets.",
+        summary="I moved my Flask dashboard from a Hyper-V VM to a physical Rocky Linux server and added Pi-hole monitoring alongside host and container metrics.",
         tools=["Rocky Linux", "Docker", "Flask", "Prometheus", "Grafana"],
         problem="Two machines ran overlapping monitoring services. I wanted to keep the dashboard available while maintaining my Windows host.",
         implementation=[
@@ -43,7 +45,7 @@ PROJECTS = {
             "Transferred the Flask source, updated the service links and rebuilt the dashboard image on Rocky Linux.",
             "Connected the dashboard to the monitoring network so it could query Prometheus by service name.",
         ],
-        outcome="The migrated dashboard displayed CPU, memory and disk use. Prometheus reported successful scrapes for Node Exporter, cAdvisor and Prometheus itself.",
+        outcome="The migrated dashboard displayed CPU, memory and disk use. I verified four healthy Prometheus targets across Node Exporter, cAdvisor, Prometheus and the Pi-hole exporter.",
         next="Replace the dashboard’s fixed online label with a live health check and test the stack with the old VM offline.",
     ),
     "enterprise-lab": dict(title="Enterprise Infrastructure Lab", category="Infrastructure", kind="infra", state="In progress", summary="A virtualized Windows Server environment for practicing directory services, DNS, and enterprise administration.", tools=["Windows Server 2022", "Active Directory", "Hyper-V", "DNS"], problem="Create an isolated environment for practicing enterprise identity, server administration, and domain-joined endpoints.", implementation=["Provisioned Windows Server 2022 and a Windows 11 client.", "Set up Active Directory and DNS and joined the client to the domain.", "Created a member-server VM and documented the lab design."], outcome="The domain and domain-joined client were functional in the lab.", next="Develop and test Group Policy, access controls, and service recovery."),
@@ -62,10 +64,20 @@ PROJECTS = {
         outcome="When I simulated a No Man’s Sky feed outage, the other three games still showed news. A separate test confirmed that a failed refresh preserves the last update and its original date.",
         next="Add a direct link to my Vice: Magic City Mayhem podcast episode and test feed updates on Vercel.",
     ),
-    "backup-recovery": dict(title="Backup & Recovery Workflows", category="Infrastructure", kind="backup", state="Built in lab", summary="Repeatable operations for backing up lab configuration and practicing restoration.", tools=["Bash", "Docker Compose", "Hyper-V"], problem="Reduce the risk of losing configuration or virtual lab state during maintenance.", implementation=["Archived the Compose configuration and stopped Grafana, Prometheus and Uptime Kuma before backing up their Docker volumes.", "Worked with virtual disks and Hyper-V checkpoints.", "Practiced recovery and recorded the steps for future maintenance."], outcome="I verified the compressed volume archive with gzip and restarted the monitoring services. A full restore of this archive is still pending.", next="Repeat recovery drills and automate verification."),
+    "backup-recovery": dict(title="Backup & Recovery Workflows", category="Infrastructure", kind="backup", state="Built in lab", summary="I wrote an Ansible playbook to export and check Pi-hole settings while DNS stays online. A systemd timer schedules the job daily.", tools=["Ansible", "systemd", "Bash", "Docker Compose", "Hyper-V"], problem="Reduce the risk of losing configuration or virtual lab state during maintenance.", implementation=["Archived the Compose configuration and stopped Grafana, Prometheus and Uptime Kuma before backing up their Docker volumes.", "Worked with virtual disks and Hyper-V checkpoints.", "Ran a Pi-hole Teleporter export through Ansible, tested the systemd service and confirmed both ZIP archives passed integrity checks."], outcome="I verified the compressed volume archive with gzip and restarted the monitoring services. A full restore of this archive is still pending.", next="Test a Pi-hole restore in isolation and document the recovery procedure."),
 }
 
 NOTES = {
+    "pihole-exporter": dict(
+        title="Why a running exporter returned no DNS metrics",
+        topic="Troubleshooting",
+        intro="Prometheus could reach the container, but the exporter returned no Pi-hole data. I traced the missing metrics to a rejected application password.",
+        points=[
+            "I requested metrics from inside the Prometheus container. The exporter logged HTTP 401 when it called Pi-hole, which narrowed the problem to API authentication.",
+            "I tested the application password directly against the API. It matched the value in the exporter, but Pi-hole rejected both. Changing the Docker network would not have fixed the failure.",
+            "I enabled a new application password and confirmed a successful API response before recreating only the exporter. Then I checked for real DNS query counts and verified the charts in Grafana.",
+        ], project="pihole-dns"),
+
     "monitoring": dict(title="Building an observability baseline", topic="Monitoring", intro="What I learned from bringing Linux and container metrics into a single lab stack.", points=["Start with host and service visibility before adding more components.", "Use exporters for metrics and Grafana for exploration.", "Keep retention and disk constraints in mind.", "Document the configuration so the stack can be rebuilt."], project="operations-stack"),
     "directory": dict(title="Creating a Windows domain lab", topic="Infrastructure", intro="Practicing the fundamentals behind enterprise identity and managed endpoints.", points=["Establish name resolution and directory services before joining clients.", "Validate domain membership and record the lab topology.", "Keep the next changes focused on Group Policy and recovery."], project="enterprise-lab"),
     "delivery": dict(title="From a container image to a deployment", topic="DevOps", intro="Connecting source control, container builds, and a Kubernetes learning environment.", points=["Use clear commit messages to capture what changed and why.", "Keep container builds repeatable and configuration version-controlled.", "Test deployments in a local cluster before expanding the environment."], project="container-delivery"),
@@ -75,7 +87,7 @@ SKILLS = {
     "infrastructure":dict(title="Infrastructure", topics=["Active Directory", "Windows Server", "DNS/DHCP", "VMware & Hyper-V", "Proxmox VE"], project="enterprise-lab"),
     "cloud-devops":dict(title="Cloud & DevOps", topics=["Docker", "CI/CD", "Minikube", "Infrastructure as Code (learning)"], project="container-delivery"),
     "linux-security":dict(title="Linux & Security", topics=["Rocky Linux", "SSH", "Monitoring", "Pi-hole DNS filtering"], project="operations-stack"),
-    "automation":dict(title="Automation", topics=["PowerShell", "Bash", "Python (learning)", "Repeatable workflows"], project="mori-gaming-today"),
+    "automation":dict(title="Automation", topics=["PowerShell", "Bash", "Python (learning)", "Ansible", "systemd timers"], project="backup-recovery"),
 }
 
 def socials():

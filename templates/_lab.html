@@ -53,7 +53,7 @@
           </summary>
           <p>I run Grafana on Rocky, so I use Healthchecks.io to monitor the server from outside my network. It emails me after seven minutes without a check-in.</p>
         </details>
-        <p class="snapshot-date">Resource snapshots · <time datetime="2027-01-01">January 1, 2027</time></p>
+        <p class="snapshot-date">Host snapshots · <time datetime="2027-01-01">January 1, 2027</time></p>
 {% for slug, frame, name, metrics in [
     ('operations-stack', 0, 'Rocky Linux', [('CPU', '7.6%'), ('Memory', '42.6%'), ('Disk', '21.0%')]),
     ('proxmox-ve', 1, 'Proxmox VE', [('CPU', '1.31%'), ('Memory', '40.94%'), ('Disk', '15.91%')])
@@ -67,7 +67,10 @@
           </span>
         </button>
 {% endfor %}
-        <p class="snapshot-note">All four monitoring services responded when checked.</p>
+        <button type="button" class="snapshot" data-gallery="pihole-dns" data-frame="3" aria-haspopup="dialog">
+          <span class="snapshot-head"><strong>Pi-hole · Jan 2, 2027</strong><span>View capture</span></span>
+          <span class="readings"><span>Clients <b>14</b></span><span>Queries <b>5,099</b></span><span>Blocked <b>5.0%</b></span></span>
+        </button>
       </div>
     </section>
     <section class="lab-panel portfolio-terminal" id="terminal" aria-labelledby="terminal-title">

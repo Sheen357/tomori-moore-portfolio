@@ -1,14 +1,17 @@
 """Public lab descriptions and replaceable gallery illustrations. No network access."""
 from pathlib import Path
 
-# Each pair represents a host and what runs on it or connects to it.
+# Each branch represents a host and what runs on it or connects to it.
 LAB = (
     (("rocky", "Rocky Linux 9", "Monitoring and DNS", "server", "operations-stack",
       "My always-on Rocky Linux host runs Pi-hole and the Flask dashboard I moved from a VM. Node Exporter supplies the host metrics.",
       ("Rocky Linux", "Node Exporter", "Docker")),
      ("docker", "Docker stack", "Observability", "stack", "operations-stack",
       "Docker Compose starts my monitoring services together. Prometheus collects metrics from the host and containers, Grafana displays them and Uptime Kuma checks availability.",
-      ("Compose", "Prometheus", "Grafana", "cAdvisor"))),
+      ("Compose", "Prometheus", "Grafana", "cAdvisor")),
+     ("pihole", "Pi-hole", "Network DNS", "network", "pihole-dns",
+      "My router distributes Pi-hole through DHCP. I monitor DNS lookups with Uptime Kuma, graph filtering in Grafana and schedule configuration backups with Ansible and systemd.",
+      ("DNS", "Docker", "Ansible"))),
     (("domain", "Windows Server", "Domain controller", "windows", "enterprise-lab",
       "My Windows Server 2022 lab runs Active Directory and DNS. I use the domain to practice managing accounts and resolving names across virtual machines.",
       ("Hyper-V", "Active Directory", "DNS")),
@@ -41,6 +44,12 @@ GALLERIES = {
          (("windows", "Windows"), ("network", "Pi-hole"), ("check", "Resolved"))),
         ("Blocked lookups", "Pi-hole returned null addresses for two advertising domains, covering IPv4 and IPv6 queries.",
          (("monitor", "Ad domains"), ("network", "Pi-hole"), ("pulse", "Blocked"))),
+        ("Network rollout", "January 2, 2027 · Pi-hole recorded 5,099 queries from 14 active clients and blocked 257 queries (5.0%).",
+         (("users", "14 clients"), ("network", "5,099 queries"), ("check", "257 blocked"))),
+        ("Grafana DNS dashboard", "January 1, 2027 · I verified all ten panels, including query volume, blocked share and cache hits.",
+         (("stack", "Exporter"), ("database", "Prometheus"), ("chart", "Grafana"))),
+        ("Daily configuration backup", "A systemd timer runs my Ansible playbook at 3 AM. Both test archives passed ZIP checks. A restore test is still pending.",
+         (("terminal", "Ansible"), ("database", "Teleporter"), ("check", "ZIP check"))),
     ],
     "operations-stack": [
         ("Linux monitoring dashboard", "I built a Flask dashboard to show host metrics from Prometheus alongside four service checks.",
